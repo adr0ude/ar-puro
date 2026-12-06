@@ -2,7 +2,12 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig({
+// No GitHub Pages o site fica em https://adr0ude.github.io/ar-puro/
+// Para outro endereço: BASE_PATH=/ npm run build
+const base = process.env.BASE_PATH || '/ar-puro/';
+
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? base : '/',
   plugins: [
     react(),
     VitePWA({
@@ -11,10 +16,11 @@ export default defineConfig({
       manifest: {
         name: 'Ar Puro: Boteco sem Cigarro',
         short_name: 'Ar Puro',
-        description: 'Contador para parar de fumar, com jogos para vencer a fissura e doses de recompensa no fim de semana.',
+        description: 'Contador para parar de fumar, com jogos para vencer a fissura e uma dose de recompensa por dia sem fumar.',
         lang: 'pt-BR',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
+        id: './',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#131b17',
@@ -48,4 +54,4 @@ export default defineConfig({
       devOptions: { enabled: true },
     }),
   ],
-});
+}));
